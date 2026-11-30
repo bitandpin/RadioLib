@@ -31,18 +31,18 @@
             <td class="headerValue">lcov.info</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntry">168</td>
-            <td class="headerCovTableEntry">228</td>
-            <td class="headerCovTableEntryLo">73.7 %</td>
+            <td class="headerCovTableEntry">169</td>
+            <td class="headerCovTableEntry">238</td>
+            <td class="headerCovTableEntryLo">71.0 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-19 01:21:08</td>
+            <td class="headerValue">2026-11-30 14:29:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">19</td>
-            <td class="headerCovTableEntry">24</td>
-            <td class="headerCovTableEntryMed">79.2 %</td>
+            <td class="headerCovTableEntry">25</td>
+            <td class="headerCovTableEntryMed">76.0 %</td>
           </tr>
           <tr><td><img src="../glass.png" width=3 height=3 alt=""></td></tr>
         </table>
@@ -113,7 +113,7 @@
 <a name="51"><span class="lineNum">      51 </span>            : </a>
 <a name="52"><span class="lineNum">      52 </span><span class="lineCov">          7 :   this-&gt;hal-&gt;pinMode(csPin, this-&gt;hal-&gt;GpioModeOutput);</span></a>
 <a name="53"><span class="lineNum">      53 </span><span class="lineCov">          7 :   this-&gt;hal-&gt;digitalWrite(csPin, this-&gt;hal-&gt;GpioLevelHigh);</span></a>
-<a name="54"><span class="lineNum">      54 </span>            :   RADIOLIB_DEBUG_BASIC_PRINTLN(RADIOLIB_INFO  &quot; &quot; RADIOLIB_VALUE(__DATE__) &quot; &quot; RADIOLIB_VALUE(__TIME__));</a>
+<a name="54"><span class="lineNum">      54 </span><span class="lineCov">          7 :   RADIOLIB_DEBUG_BASIC_PRINTLN(RADIOLIB_INFO  &quot; &quot; RADIOLIB_VALUE(__DATE__) &quot; &quot; RADIOLIB_VALUE(__TIME__));</span></a>
 <a name="55"><span class="lineNum">      55 </span><span class="lineCov">          7 :   RADIOLIB_VALUE_USED(rlb_info);</span></a>
 <a name="56"><span class="lineNum">      56 </span><span class="lineCov">          7 :   return(state);</span></a>
 <a name="57"><span class="lineNum">      57 </span>            : }</a>
@@ -122,14 +122,14 @@
 <a name="60"><span class="lineNum">      60 </span><span class="lineCov">          7 :   return(this-&gt;hal-&gt;term());</span></a>
 <a name="61"><span class="lineNum">      61 </span>            : }</a>
 <a name="62"><span class="lineNum">      62 </span>            : </a>
-<a name="63"><span class="lineNum">      63 </span><span class="lineCov">        432 : int16_t Module::SPIgetRegValue(uint32_t reg, uint8_t msb, uint8_t lsb) {</span></a>
-<a name="64"><span class="lineNum">      64 </span><span class="lineCov">        432 :   if((msb &gt; 7) || (lsb &gt; 7) || (lsb &gt; msb)) {</span></a>
+<a name="63"><span class="lineNum">      63 </span><span class="lineCov">        414 : int16_t Module::SPIgetRegValue(uint32_t reg, uint8_t msb, uint8_t lsb) {</span></a>
+<a name="64"><span class="lineNum">      64 </span><span class="lineCov">        414 :   if((msb &gt; 7) || (lsb &gt; 7) || (lsb &gt; msb)) {</span></a>
 <a name="65"><span class="lineNum">      65 </span><span class="lineCov">          6 :     return(RADIOLIB_ERR_INVALID_BIT_RANGE);</span></a>
 <a name="66"><span class="lineNum">      66 </span>            :   }</a>
 <a name="67"><span class="lineNum">      67 </span>            : </a>
-<a name="68"><span class="lineNum">      68 </span><span class="lineCov">        426 :   uint8_t rawValue = SPIreadRegister(reg);</span></a>
-<a name="69"><span class="lineNum">      69 </span><span class="lineCov">        426 :   uint8_t maskedValue = rawValue &amp; ((0b11111111 &lt;&lt; lsb) &amp; (0b11111111 &gt;&gt; (7 - msb)));</span></a>
-<a name="70"><span class="lineNum">      70 </span><span class="lineCov">        426 :   return(maskedValue);</span></a>
+<a name="68"><span class="lineNum">      68 </span><span class="lineCov">        408 :   uint8_t rawValue = SPIreadRegister(reg);</span></a>
+<a name="69"><span class="lineNum">      69 </span><span class="lineCov">        408 :   uint8_t maskedValue = rawValue &amp; ((0b11111111 &lt;&lt; lsb) &amp; (0b11111111 &gt;&gt; (7 - msb)));</span></a>
+<a name="70"><span class="lineNum">      70 </span><span class="lineCov">        408 :   return(maskedValue);</span></a>
 <a name="71"><span class="lineNum">      71 </span>            : }</a>
 <a name="72"><span class="lineNum">      72 </span>            : </a>
 <a name="73"><span class="lineNum">      73 </span><span class="lineCov">        232 : int16_t Module::SPIsetRegValue(uint32_t reg, uint8_t value, uint8_t msb, uint8_t lsb, uint8_t checkInterval, uint8_t checkMask, bool force) {</span></a>
@@ -200,22 +200,22 @@
 <a name="138"><span class="lineNum">     138 </span>            :   }</a>
 <a name="139"><span class="lineNum">     139 </span><span class="lineCov">         33 : }</span></a>
 <a name="140"><span class="lineNum">     140 </span>            : </a>
-<a name="141"><span class="lineNum">     141 </span><span class="lineCov">       2586 : uint8_t Module::SPIreadRegister(uint32_t reg) {</span></a>
-<a name="142"><span class="lineNum">     142 </span><span class="lineCov">       2586 :   uint8_t resp = 0;</span></a>
-<a name="143"><span class="lineNum">     143 </span><span class="lineCov">       2586 :   if(!spiConfig.stream) {</span></a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineCov">       2568 : uint8_t Module::SPIreadRegister(uint32_t reg) {</span></a>
+<a name="142"><span class="lineNum">     142 </span><span class="lineCov">       2568 :   uint8_t resp = 0;</span></a>
+<a name="143"><span class="lineNum">     143 </span><span class="lineCov">       2568 :   if(!spiConfig.stream) {</span></a>
 <a name="144"><span class="lineNum">     144 </span><span class="lineCov">        105 :     SPItransfer(this-&gt;spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ], reg, NULL, &amp;resp, 1);</span></a>
 <a name="145"><span class="lineNum">     145 </span>            :   } else {</a>
 <a name="146"><span class="lineNum">     146 </span>            :     uint8_t cmd[6];</a>
-<a name="147"><span class="lineNum">     147 </span><span class="lineCov">       2481 :     uint8_t* cmdPtr = cmd;</span></a>
-<a name="148"><span class="lineNum">     148 </span><span class="lineCov">       7400 :     for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
-<a name="149"><span class="lineNum">     149 </span><span class="lineCov">       4919 :       *(cmdPtr++) = (this-&gt;spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ] &gt;&gt; 8*i) &amp; 0xFF;</span></a>
+<a name="147"><span class="lineNum">     147 </span><span class="lineCov">       2463 :     uint8_t* cmdPtr = cmd;</span></a>
+<a name="148"><span class="lineNum">     148 </span><span class="lineCov">       7346 :     for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
+<a name="149"><span class="lineNum">     149 </span><span class="lineCov">       4883 :       *(cmdPtr++) = (this-&gt;spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_READ] &gt;&gt; 8*i) &amp; 0xFF;</span></a>
 <a name="150"><span class="lineNum">     150 </span>            :     }</a>
-<a name="151"><span class="lineNum">     151 </span><span class="lineCov">       5005 :     for(int8_t i = (int8_t)((this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i &gt;= 0; i--) {</span></a>
-<a name="152"><span class="lineNum">     152 </span><span class="lineCov">       2524 :       *(cmdPtr++) = (reg &gt;&gt; 8*i) &amp; 0xFF;</span></a>
+<a name="151"><span class="lineNum">     151 </span><span class="lineCov">       4969 :     for(int8_t i = (int8_t)((this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8) - 1); i &gt;= 0; i--) {</span></a>
+<a name="152"><span class="lineNum">     152 </span><span class="lineCov">       2506 :       *(cmdPtr++) = (reg &gt;&gt; 8*i) &amp; 0xFF;</span></a>
 <a name="153"><span class="lineNum">     153 </span>            :     }</a>
-<a name="154"><span class="lineNum">     154 </span><span class="lineCov">       2481 :     SPItransferStream(cmd, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, false, NULL, &amp;resp, 1, true);</span></a>
+<a name="154"><span class="lineNum">     154 </span><span class="lineCov">       2463 :     SPItransferStream(cmd, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 + this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_ADDR]/8, false, NULL, &amp;resp, 1, true);</span></a>
 <a name="155"><span class="lineNum">     155 </span>            :   }</a>
-<a name="156"><span class="lineNum">     156 </span><span class="lineCov">       2586 :   return(resp);</span></a>
+<a name="156"><span class="lineNum">     156 </span><span class="lineCov">       2568 :   return(resp);</span></a>
 <a name="157"><span class="lineNum">     157 </span>            : }</a>
 <a name="158"><span class="lineNum">     158 </span>            : </a>
 <a name="159"><span class="lineNum">     159 </span><span class="lineCov">          6 : void Module::SPIwriteRegisterBurst(uint32_t reg, const uint8_t* data, size_t numBytes) {</span></a>
@@ -287,7 +287,7 @@
 <a name="225"><span class="lineNum">     225 </span>            : </a>
 <a name="226"><span class="lineNum">     226 </span>            :   // value is reported via debug only</a>
 <a name="227"><span class="lineNum">     227 </span><span class="lineCov">        110 :   if(state != RADIOLIB_ERR_NONE) {</span></a>
-<a name="228"><span class="lineNum">     228 </span>            :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;SPI Transaction failed, code %d\n&quot;, state);</a>
+<a name="228"><span class="lineNum">     228 </span><span class="lineNoCov">          0 :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;SPI Transaction failed, code %d\n&quot;, state);</span></a>
 <a name="229"><span class="lineNum">     229 </span><span class="lineNoCov">          0 :     return;</span></a>
 <a name="230"><span class="lineNum">     230 </span>            :   }</a>
 <a name="231"><span class="lineNum">     231 </span>            :   </a>
@@ -318,19 +318,19 @@
 <a name="256"><span class="lineNum">     256 </span>            :   #endif</a>
 <a name="257"><span class="lineNum">     257 </span>            : }</a>
 <a name="258"><span class="lineNum">     258 </span>            : </a>
-<a name="259"><span class="lineNum">     259 </span><span class="lineCov">        168 : int16_t Module::SPIreadStream(uint16_t cmd, uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
+<a name="259"><span class="lineNum">     259 </span><span class="lineCov">        162 : int16_t Module::SPIreadStream(uint16_t cmd, uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
 <a name="260"><span class="lineNum">     260 </span>            :   uint8_t cmdBuf[2];</a>
-<a name="261"><span class="lineNum">     261 </span><span class="lineCov">        168 :   uint8_t* cmdPtr = cmdBuf;</span></a>
-<a name="262"><span class="lineNum">     262 </span><span class="lineCov">        504 :   for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
-<a name="263"><span class="lineNum">     263 </span><span class="lineCov">        336 :     *(cmdPtr++) = (cmd &gt;&gt; 8*i) &amp; 0xFF;</span></a>
+<a name="261"><span class="lineNum">     261 </span><span class="lineCov">        162 :   uint8_t* cmdPtr = cmdBuf;</span></a>
+<a name="262"><span class="lineNum">     262 </span><span class="lineCov">        486 :   for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
+<a name="263"><span class="lineNum">     263 </span><span class="lineCov">        324 :     *(cmdPtr++) = (cmd &gt;&gt; 8*i) &amp; 0xFF;</span></a>
 <a name="264"><span class="lineNum">     264 </span>            :   }</a>
-<a name="265"><span class="lineNum">     265 </span><span class="lineCov">        336 :   return(this-&gt;SPIreadStream(cmdBuf, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));</span></a>
+<a name="265"><span class="lineNum">     265 </span><span class="lineCov">        324 :   return(this-&gt;SPIreadStream(cmdBuf, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));</span></a>
 <a name="266"><span class="lineNum">     266 </span>            : }</a>
 <a name="267"><span class="lineNum">     267 </span>            : </a>
-<a name="268"><span class="lineNum">     268 </span><span class="lineCov">        168 : int16_t Module::SPIreadStream(const uint8_t* cmd, uint8_t cmdLen, uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
+<a name="268"><span class="lineNum">     268 </span><span class="lineCov">        162 : int16_t Module::SPIreadStream(const uint8_t* cmd, uint8_t cmdLen, uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
 <a name="269"><span class="lineNum">     269 </span>            :   // send the command</a>
-<a name="270"><span class="lineNum">     270 </span><span class="lineCov">        168 :   int16_t state = this-&gt;SPItransferStream(cmd, cmdLen, false, NULL, data, numBytes, waitForGpio);</span></a>
-<a name="271"><span class="lineNum">     271 </span><span class="lineCov">        168 :   RADIOLIB_ASSERT(state);</span></a>
+<a name="270"><span class="lineNum">     270 </span><span class="lineCov">        162 :   int16_t state = this-&gt;SPItransferStream(cmd, cmdLen, false, NULL, data, numBytes, waitForGpio);</span></a>
+<a name="271"><span class="lineNum">     271 </span><span class="lineCov">        162 :   RADIOLIB_ASSERT(state);</span></a>
 <a name="272"><span class="lineNum">     272 </span>            : </a>
 <a name="273"><span class="lineNum">     273 </span>            :   #if !RADIOLIB_SPI_PARANOID</a>
 <a name="274"><span class="lineNum">     274 </span>            :   (void)verify;</a>
@@ -346,19 +346,19 @@
 <a name="284"><span class="lineNum">     284 </span>            :   #endif</a>
 <a name="285"><span class="lineNum">     285 </span>            : }</a>
 <a name="286"><span class="lineNum">     286 </span>            : </a>
-<a name="287"><span class="lineNum">     287 </span><span class="lineCov">        381 : int16_t Module::SPIwriteStream(uint16_t cmd, const uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
+<a name="287"><span class="lineNum">     287 </span><span class="lineCov">        376 : int16_t Module::SPIwriteStream(uint16_t cmd, const uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
 <a name="288"><span class="lineNum">     288 </span>            :   uint8_t cmdBuf[2];</a>
-<a name="289"><span class="lineNum">     289 </span><span class="lineCov">        381 :   uint8_t* cmdPtr = cmdBuf;</span></a>
-<a name="290"><span class="lineNum">     290 </span><span class="lineCov">       1143 :   for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
-<a name="291"><span class="lineNum">     291 </span><span class="lineCov">        762 :     *(cmdPtr++) = (cmd &gt;&gt; 8*i) &amp; 0xFF;</span></a>
+<a name="289"><span class="lineNum">     289 </span><span class="lineCov">        376 :   uint8_t* cmdPtr = cmdBuf;</span></a>
+<a name="290"><span class="lineNum">     290 </span><span class="lineCov">       1128 :   for(int8_t i = (int8_t)this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8 - 1; i &gt;= 0; i--) {</span></a>
+<a name="291"><span class="lineNum">     291 </span><span class="lineCov">        752 :     *(cmdPtr++) = (cmd &gt;&gt; 8*i) &amp; 0xFF;</span></a>
 <a name="292"><span class="lineNum">     292 </span>            :   }</a>
-<a name="293"><span class="lineNum">     293 </span><span class="lineCov">        762 :   return(this-&gt;SPIwriteStream(cmdBuf, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));</span></a>
+<a name="293"><span class="lineNum">     293 </span><span class="lineCov">        752 :   return(this-&gt;SPIwriteStream(cmdBuf, this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_CMD]/8, data, numBytes, waitForGpio, verify));</span></a>
 <a name="294"><span class="lineNum">     294 </span>            : }</a>
 <a name="295"><span class="lineNum">     295 </span>            : </a>
-<a name="296"><span class="lineNum">     296 </span><span class="lineCov">        381 : int16_t Module::SPIwriteStream(const uint8_t* cmd, uint8_t cmdLen, const uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
+<a name="296"><span class="lineNum">     296 </span><span class="lineCov">        376 : int16_t Module::SPIwriteStream(const uint8_t* cmd, uint8_t cmdLen, const uint8_t* data, size_t numBytes, bool waitForGpio, bool verify) {</span></a>
 <a name="297"><span class="lineNum">     297 </span>            :   // send the command</a>
-<a name="298"><span class="lineNum">     298 </span><span class="lineCov">        381 :   int16_t state = this-&gt;SPItransferStream(cmd, cmdLen, true, data, NULL, numBytes, waitForGpio);</span></a>
-<a name="299"><span class="lineNum">     299 </span><span class="lineCov">        381 :   RADIOLIB_ASSERT(state);</span></a>
+<a name="298"><span class="lineNum">     298 </span><span class="lineCov">        376 :   int16_t state = this-&gt;SPItransferStream(cmd, cmdLen, true, data, NULL, numBytes, waitForGpio);</span></a>
+<a name="299"><span class="lineNum">     299 </span><span class="lineCov">        376 :   RADIOLIB_ASSERT(state);</span></a>
 <a name="300"><span class="lineNum">     300 </span>            : </a>
 <a name="301"><span class="lineNum">     301 </span>            :   #if !RADIOLIB_SPI_PARANOID</a>
 <a name="302"><span class="lineNum">     302 </span>            :   (void)verify;</a>
@@ -397,44 +397,44 @@
 <a name="335"><span class="lineNum">     335 </span><span class="lineNoCov">          0 :   return(state);</span></a>
 <a name="336"><span class="lineNum">     336 </span>            : }</a>
 <a name="337"><span class="lineNum">     337 </span>            : </a>
-<a name="338"><span class="lineNum">     338 </span><span class="lineCov">       3336 : int16_t Module::SPItransferStream(const uint8_t* cmd, uint8_t cmdLen, bool write, const uint8_t* dataOut, uint8_t* dataIn, size_t numBytes, bool waitForGpio) {</span></a>
+<a name="338"><span class="lineNum">     338 </span><span class="lineCov">       3307 : int16_t Module::SPItransferStream(const uint8_t* cmd, uint8_t cmdLen, bool write, const uint8_t* dataOut, uint8_t* dataIn, size_t numBytes, bool waitForGpio) {</span></a>
 <a name="339"><span class="lineNum">     339 </span>            :   // prepare the output buffer</a>
-<a name="340"><span class="lineNum">     340 </span><span class="lineCov">       3336 :   int16_t state = RADIOLIB_ERR_NONE;</span></a>
-<a name="341"><span class="lineNum">     341 </span><span class="lineCov">       3336 :   size_t buffLen = cmdLen + numBytes;</span></a>
-<a name="342"><span class="lineNum">     342 </span><span class="lineCov">       3336 :   if(!write) {</span></a>
-<a name="343"><span class="lineNum">     343 </span><span class="lineCov">       2728 :     buffLen += (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8);</span></a>
+<a name="340"><span class="lineNum">     340 </span><span class="lineCov">       3307 :   int16_t state = RADIOLIB_ERR_NONE;</span></a>
+<a name="341"><span class="lineNum">     341 </span><span class="lineCov">       3307 :   size_t buffLen = cmdLen + numBytes;</span></a>
+<a name="342"><span class="lineNum">     342 </span><span class="lineCov">       3307 :   if(!write) {</span></a>
+<a name="343"><span class="lineNum">     343 </span><span class="lineCov">       2704 :     buffLen += (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8);</span></a>
 <a name="344"><span class="lineNum">     344 </span>            :   }</a>
 <a name="345"><span class="lineNum">     345 </span>            :   #if RADIOLIB_STATIC_ONLY</a>
 <a name="346"><span class="lineNum">     346 </span>            :     uint8_t buffOut[RADIOLIB_STATIC_SPI_ARRAY_SIZE];</a>
 <a name="347"><span class="lineNum">     347 </span>            :   #else</a>
-<a name="348"><span class="lineNum">     348 </span><span class="lineCov">       3336 :     uint8_t* buffOut = new uint8_t[buffLen];</span></a>
+<a name="348"><span class="lineNum">     348 </span><span class="lineCov">       3307 :     uint8_t* buffOut = new uint8_t[buffLen];</span></a>
 <a name="349"><span class="lineNum">     349 </span>            :   #endif</a>
-<a name="350"><span class="lineNum">     350 </span><span class="lineCov">       3336 :   uint8_t* buffOutPtr = buffOut;</span></a>
+<a name="350"><span class="lineNum">     350 </span><span class="lineCov">       3307 :   uint8_t* buffOutPtr = buffOut;</span></a>
 <a name="351"><span class="lineNum">     351 </span>            : </a>
 <a name="352"><span class="lineNum">     352 </span>            :   // copy the command</a>
-<a name="353"><span class="lineNum">     353 </span><span class="lineCov">      12720 :   for(uint8_t n = 0; n &lt; cmdLen; n++) {</span></a>
-<a name="354"><span class="lineNum">     354 </span><span class="lineCov">       9384 :     *(buffOutPtr++) = cmd[n];</span></a>
+<a name="353"><span class="lineNum">     353 </span><span class="lineCov">      12615 :   for(uint8_t n = 0; n &lt; cmdLen; n++) {</span></a>
+<a name="354"><span class="lineNum">     354 </span><span class="lineCov">       9308 :     *(buffOutPtr++) = cmd[n];</span></a>
 <a name="355"><span class="lineNum">     355 </span>            :   }</a>
 <a name="356"><span class="lineNum">     356 </span>            : </a>
 <a name="357"><span class="lineNum">     357 </span>            :   // copy the data</a>
-<a name="358"><span class="lineNum">     358 </span><span class="lineCov">       3336 :   if(write) {</span></a>
-<a name="359"><span class="lineNum">     359 </span><span class="lineCov">        608 :     memcpy(buffOutPtr, dataOut, numBytes);</span></a>
+<a name="358"><span class="lineNum">     358 </span><span class="lineCov">       3307 :   if(write) {</span></a>
+<a name="359"><span class="lineNum">     359 </span><span class="lineCov">        603 :     memcpy(buffOutPtr, dataOut, numBytes);</span></a>
 <a name="360"><span class="lineNum">     360 </span>            :   } else {</a>
-<a name="361"><span class="lineNum">     361 </span><span class="lineCov">       2728 :     memset(buffOutPtr, this-&gt;spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_NOP], numBytes + (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8));</span></a>
+<a name="361"><span class="lineNum">     361 </span><span class="lineCov">       2704 :     memset(buffOutPtr, this-&gt;spiConfig.cmds[RADIOLIB_MODULE_SPI_COMMAND_NOP], numBytes + (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8));</span></a>
 <a name="362"><span class="lineNum">     362 </span>            :   }</a>
 <a name="363"><span class="lineNum">     363 </span>            : </a>
 <a name="364"><span class="lineNum">     364 </span>            :   // ensure GPIO is low</a>
-<a name="365"><span class="lineNum">     365 </span><span class="lineCov">       3336 :   if(waitForGpio) {</span></a>
-<a name="366"><span class="lineNum">     366 </span><span class="lineCov">       3255 :     if(this-&gt;gpioPin == RADIOLIB_NC) {</span></a>
+<a name="365"><span class="lineNum">     365 </span><span class="lineCov">       3307 :   if(waitForGpio) {</span></a>
+<a name="366"><span class="lineNum">     366 </span><span class="lineCov">       3226 :     if(this-&gt;gpioPin == RADIOLIB_NC) {</span></a>
 <a name="367"><span class="lineNum">     367 </span><span class="lineNoCov">          0 :       this-&gt;hal-&gt;delay(50);</span></a>
 <a name="368"><span class="lineNum">     368 </span>            :     } else {</a>
-<a name="369"><span class="lineNum">     369 </span><span class="lineCov">       3255 :       RadioLibTime_t start = this-&gt;hal-&gt;millis();</span></a>
-<a name="370"><span class="lineNum">     370 </span><span class="lineCov">       3255 :       while(this-&gt;hal-&gt;digitalRead(this-&gt;gpioPin)) {</span></a>
+<a name="369"><span class="lineNum">     369 </span><span class="lineCov">       3226 :       RadioLibTime_t start = this-&gt;hal-&gt;millis();</span></a>
+<a name="370"><span class="lineNum">     370 </span><span class="lineCov">       3226 :       while(this-&gt;hal-&gt;digitalRead(this-&gt;gpioPin)) {</span></a>
 <a name="371"><span class="lineNum">     371 </span><span class="lineNoCov">          0 :         this-&gt;hal-&gt;yield();</span></a>
 <a name="372"><span class="lineNum">     372 </span>            : </a>
 <a name="373"><span class="lineNum">     373 </span>            :         // wrap-safe duration check; signed cast avoids a cppcheck false positive</a>
 <a name="374"><span class="lineNum">     374 </span><span class="lineNoCov">          0 :         if((long)(this-&gt;hal-&gt;millis() - start - this-&gt;spiConfig.timeout) &gt;= 0) {</span></a>
-<a name="375"><span class="lineNum">     375 </span>            :           RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;GPIO pre-transfer timeout, is it connected?&quot;);</a>
+<a name="375"><span class="lineNum">     375 </span><span class="lineNoCov">          0 :           RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;GPIO pre-transfer timeout, is it connected?&quot;);</span></a>
 <a name="376"><span class="lineNum">     376 </span>            :           #if !RADIOLIB_STATIC_ONLY</a>
 <a name="377"><span class="lineNum">     377 </span><span class="lineNoCov">          0 :             delete[] buffOut;</span></a>
 <a name="378"><span class="lineNum">     378 </span>            :           #endif</a>
@@ -449,29 +449,29 @@
 <a name="387"><span class="lineNum">     387 </span>            :   #if RADIOLIB_STATIC_ONLY</a>
 <a name="388"><span class="lineNum">     388 </span>            :     uint8_t buffIn[RADIOLIB_STATIC_SPI_ARRAY_SIZE];</a>
 <a name="389"><span class="lineNum">     389 </span>            :   #else</a>
-<a name="390"><span class="lineNum">     390 </span><span class="lineCov">       3336 :     uint8_t* buffIn = new uint8_t[buffLen];</span></a>
+<a name="390"><span class="lineNum">     390 </span><span class="lineCov">       3307 :     uint8_t* buffIn = new uint8_t[buffLen];</span></a>
 <a name="391"><span class="lineNum">     391 </span>            :   #endif</a>
 <a name="392"><span class="lineNum">     392 </span>            : </a>
 <a name="393"><span class="lineNum">     393 </span>            :   // do the transfer</a>
-<a name="394"><span class="lineNum">     394 </span><span class="lineCov">       3336 :   this-&gt;hal-&gt;spiBeginTransaction();</span></a>
-<a name="395"><span class="lineNum">     395 </span><span class="lineCov">       3336 :   this-&gt;hal-&gt;digitalWrite(this-&gt;csPin, this-&gt;hal-&gt;GpioLevelLow);</span></a>
-<a name="396"><span class="lineNum">     396 </span><span class="lineCov">       3336 :   this-&gt;hal-&gt;spiTransfer(buffOut, buffLen, buffIn);</span></a>
-<a name="397"><span class="lineNum">     397 </span><span class="lineCov">       3336 :   this-&gt;hal-&gt;digitalWrite(this-&gt;csPin, this-&gt;hal-&gt;GpioLevelHigh);</span></a>
-<a name="398"><span class="lineNum">     398 </span><span class="lineCov">       3336 :   this-&gt;hal-&gt;spiEndTransaction();</span></a>
+<a name="394"><span class="lineNum">     394 </span><span class="lineCov">       3307 :   this-&gt;hal-&gt;spiBeginTransaction();</span></a>
+<a name="395"><span class="lineNum">     395 </span><span class="lineCov">       3307 :   this-&gt;hal-&gt;digitalWrite(this-&gt;csPin, this-&gt;hal-&gt;GpioLevelLow);</span></a>
+<a name="396"><span class="lineNum">     396 </span><span class="lineCov">       3307 :   this-&gt;hal-&gt;spiTransfer(buffOut, buffLen, buffIn);</span></a>
+<a name="397"><span class="lineNum">     397 </span><span class="lineCov">       3307 :   this-&gt;hal-&gt;digitalWrite(this-&gt;csPin, this-&gt;hal-&gt;GpioLevelHigh);</span></a>
+<a name="398"><span class="lineNum">     398 </span><span class="lineCov">       3307 :   this-&gt;hal-&gt;spiEndTransaction();</span></a>
 <a name="399"><span class="lineNum">     399 </span>            : </a>
 <a name="400"><span class="lineNum">     400 </span>            :   // wait for GPIO to go high and then low</a>
-<a name="401"><span class="lineNum">     401 </span><span class="lineCov">       3336 :   if(waitForGpio) {</span></a>
-<a name="402"><span class="lineNum">     402 </span><span class="lineCov">       3255 :     if(this-&gt;gpioPin == RADIOLIB_NC) {</span></a>
+<a name="401"><span class="lineNum">     401 </span><span class="lineCov">       3307 :   if(waitForGpio) {</span></a>
+<a name="402"><span class="lineNum">     402 </span><span class="lineCov">       3226 :     if(this-&gt;gpioPin == RADIOLIB_NC) {</span></a>
 <a name="403"><span class="lineNum">     403 </span><span class="lineNoCov">          0 :       this-&gt;hal-&gt;delay(1);</span></a>
 <a name="404"><span class="lineNum">     404 </span>            :     } else {</a>
-<a name="405"><span class="lineNum">     405 </span><span class="lineCov">       3255 :       this-&gt;hal-&gt;delayMicroseconds(1);</span></a>
-<a name="406"><span class="lineNum">     406 </span><span class="lineCov">       3255 :       RadioLibTime_t start = this-&gt;hal-&gt;millis();</span></a>
-<a name="407"><span class="lineNum">     407 </span><span class="lineCov">       3255 :       while(this-&gt;hal-&gt;digitalRead(this-&gt;gpioPin)) {</span></a>
+<a name="405"><span class="lineNum">     405 </span><span class="lineCov">       3226 :       this-&gt;hal-&gt;delayMicroseconds(1);</span></a>
+<a name="406"><span class="lineNum">     406 </span><span class="lineCov">       3226 :       RadioLibTime_t start = this-&gt;hal-&gt;millis();</span></a>
+<a name="407"><span class="lineNum">     407 </span><span class="lineCov">       3226 :       while(this-&gt;hal-&gt;digitalRead(this-&gt;gpioPin)) {</span></a>
 <a name="408"><span class="lineNum">     408 </span><span class="lineNoCov">          0 :         this-&gt;hal-&gt;yield();</span></a>
 <a name="409"><span class="lineNum">     409 </span>            :         </a>
 <a name="410"><span class="lineNum">     410 </span>            :         // wrap-safe duration check; signed cast avoids a cppcheck false positive</a>
 <a name="411"><span class="lineNum">     411 </span><span class="lineNoCov">          0 :         if((long)(this-&gt;hal-&gt;millis() - start - this-&gt;spiConfig.timeout) &gt;= 0) {</span></a>
-<a name="412"><span class="lineNum">     412 </span>            :           RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;GPIO post-transfer timeout, is it connected?&quot;);</a>
+<a name="412"><span class="lineNum">     412 </span><span class="lineNoCov">          0 :           RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;GPIO post-transfer timeout, is it connected?&quot;);</span></a>
 <a name="413"><span class="lineNum">     413 </span>            : </a>
 <a name="414"><span class="lineNum">     414 </span>            :           // do not return yet to display the debug output</a>
 <a name="415"><span class="lineNum">     415 </span><span class="lineNoCov">          0 :           state = RADIOLIB_ERR_SPI_CMD_TIMEOUT;</span></a>
@@ -483,14 +483,14 @@
 <a name="421"><span class="lineNum">     421 </span>            :   }</a>
 <a name="422"><span class="lineNum">     422 </span>            : </a>
 <a name="423"><span class="lineNum">     423 </span>            :   // parse status (only if GPIO did not timeout)</a>
-<a name="424"><span class="lineNum">     424 </span><span class="lineCov">       3336 :   if((state == RADIOLIB_ERR_NONE) &amp;&amp; (this-&gt;spiConfig.parseStatusCb != nullptr) &amp;&amp; (buffLen &gt; this-&gt;spiConfig.statusPos)) {</span></a>
-<a name="425"><span class="lineNum">     425 </span><span class="lineCov">       3288 :     state = this-&gt;spiConfig.parseStatusCb(buffIn[this-&gt;spiConfig.statusPos]);</span></a>
+<a name="424"><span class="lineNum">     424 </span><span class="lineCov">       3307 :   if((state == RADIOLIB_ERR_NONE) &amp;&amp; (this-&gt;spiConfig.parseStatusCb != nullptr) &amp;&amp; (buffLen &gt; this-&gt;spiConfig.statusPos)) {</span></a>
+<a name="425"><span class="lineNum">     425 </span><span class="lineCov">       3259 :     state = this-&gt;spiConfig.parseStatusCb(buffIn[this-&gt;spiConfig.statusPos]);</span></a>
 <a name="426"><span class="lineNum">     426 </span>            :   }</a>
 <a name="427"><span class="lineNum">     427 </span>            :   </a>
 <a name="428"><span class="lineNum">     428 </span>            :   // copy the data</a>
-<a name="429"><span class="lineNum">     429 </span><span class="lineCov">       3336 :   if(!write &amp;&amp; dataIn) {</span></a>
+<a name="429"><span class="lineNum">     429 </span><span class="lineCov">       3307 :   if(!write &amp;&amp; dataIn) {</span></a>
 <a name="430"><span class="lineNum">     430 </span>            :     // skip the status bytes if present</a>
-<a name="431"><span class="lineNum">     431 </span><span class="lineCov">       2728 :     memcpy(dataIn, &amp;buffIn[cmdLen + (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8)], numBytes);</span></a>
+<a name="431"><span class="lineNum">     431 </span><span class="lineCov">       2704 :     memcpy(dataIn, &amp;buffIn[cmdLen + (this-&gt;spiConfig.widths[RADIOLIB_MODULE_SPI_WIDTH_STATUS] / 8)], numBytes);</span></a>
 <a name="432"><span class="lineNum">     432 </span>            :   }</a>
 <a name="433"><span class="lineNum">     433 </span>            : </a>
 <a name="434"><span class="lineNum">     434 </span>            :   // print debug information</a>
@@ -533,11 +533,11 @@
 <a name="471"><span class="lineNum">     471 </span>            :   #endif</a>
 <a name="472"><span class="lineNum">     472 </span>            : </a>
 <a name="473"><span class="lineNum">     473 </span>            :   #if !RADIOLIB_STATIC_ONLY</a>
-<a name="474"><span class="lineNum">     474 </span><span class="lineCov">       3336 :     delete[] buffOut;</span></a>
-<a name="475"><span class="lineNum">     475 </span><span class="lineCov">       3336 :     delete[] buffIn;</span></a>
+<a name="474"><span class="lineNum">     474 </span><span class="lineCov">       3307 :     delete[] buffOut;</span></a>
+<a name="475"><span class="lineNum">     475 </span><span class="lineCov">       3307 :     delete[] buffIn;</span></a>
 <a name="476"><span class="lineNum">     476 </span>            :   #endif</a>
 <a name="477"><span class="lineNum">     477 </span>            : </a>
-<a name="478"><span class="lineNum">     478 </span><span class="lineCov">       3336 :   return(state);</span></a>
+<a name="478"><span class="lineNum">     478 </span><span class="lineCov">       3307 :   return(state);</span></a>
 <a name="479"><span class="lineNum">     479 </span>            : }</a>
 <a name="480"><span class="lineNum">     480 </span>            : </a>
 <a name="481"><span class="lineNum">     481 </span><span class="lineNoCov">          0 : void Module::waitForMicroseconds(RadioLibTime_t start, RadioLibTime_t len) {</span></a>
@@ -559,18 +559,18 @@
 <a name="497"><span class="lineNum">     497 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="498"><span class="lineNum">     498 </span>            : </a>
 <a name="499"><span class="lineNum">     499 </span>            : #if RADIOLIB_DEBUG</a>
-<a name="500"><span class="lineNum">     500 </span>            : void Module::regdump(const char* level, uint16_t start, size_t len) {</a>
+<a name="500"><span class="lineNum">     500 </span><span class="lineNoCov">          0 : void Module::regdump(const char* level, uint16_t start, size_t len) {</span></a>
 <a name="501"><span class="lineNum">     501 </span>            :   #if RADIOLIB_STATIC_ONLY</a>
 <a name="502"><span class="lineNum">     502 </span>            :     uint8_t buff[RADIOLIB_STATIC_ARRAY_SIZE];</a>
 <a name="503"><span class="lineNum">     503 </span>            :   #else</a>
-<a name="504"><span class="lineNum">     504 </span>            :     uint8_t* buff = new uint8_t[len];</a>
+<a name="504"><span class="lineNum">     504 </span><span class="lineNoCov">          0 :     uint8_t* buff = new uint8_t[len];</span></a>
 <a name="505"><span class="lineNum">     505 </span>            :   #endif</a>
-<a name="506"><span class="lineNum">     506 </span>            :   SPIreadRegisterBurst(start, len, buff);</a>
-<a name="507"><span class="lineNum">     507 </span>            :   rlb_hexdump(level, buff, len, start);</a>
+<a name="506"><span class="lineNum">     506 </span><span class="lineNoCov">          0 :   SPIreadRegisterBurst(start, len, buff);</span></a>
+<a name="507"><span class="lineNum">     507 </span><span class="lineNoCov">          0 :   rlb_hexdump(level, buff, len, start);</span></a>
 <a name="508"><span class="lineNum">     508 </span>            :   #if !RADIOLIB_STATIC_ONLY</a>
-<a name="509"><span class="lineNum">     509 </span>            :     delete[] buff;</a>
+<a name="509"><span class="lineNum">     509 </span><span class="lineNoCov">          0 :     delete[] buff;</span></a>
 <a name="510"><span class="lineNum">     510 </span>            :   #endif</a>
-<a name="511"><span class="lineNum">     511 </span>            : }</a>
+<a name="511"><span class="lineNum">     511 </span><span class="lineNoCov">          0 : }</span></a>
 <a name="512"><span class="lineNum">     512 </span>            : #endif</a>
 <a name="513"><span class="lineNum">     513 </span>            : </a>
 <a name="514"><span class="lineNum">     514 </span><span class="lineNoCov">          0 : void Module::setRfSwitchPins(uint32_t rxEn, uint32_t txEn) {</span></a>

@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">53</td>
-            <td class="headerCovTableEntry">178</td>
-            <td class="headerCovTableEntryLo">29.8 %</td>
+            <td class="headerCovTableEntry">182</td>
+            <td class="headerCovTableEntryLo">29.1 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-19 01:21:08</td>
+            <td class="headerValue">2026-11-30 14:29:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">13</td>
@@ -279,20 +279,20 @@
 <a name="217"><span class="lineNum">     217 </span>            : </a>
 <a name="218"><span class="lineNum">     218 </span>            :   // if something failed, show the device errors</a>
 <a name="219"><span class="lineNum">     219 </span>            :   #if RADIOLIB_DEBUG_BASIC</a>
-<a name="220"><span class="lineNum">     220 </span>            :   if(state != RADIOLIB_ERR_NONE) {</a>
+<a name="220"><span class="lineNum">     220 </span><span class="lineNoCov">          0 :   if(state != RADIOLIB_ERR_NONE) {</span></a>
 <a name="221"><span class="lineNum">     221 </span>            :     // unless mode is forced to standby, device errors will be 0</a>
-<a name="222"><span class="lineNum">     222 </span>            :     standby();</a>
-<a name="223"><span class="lineNum">     223 </span>            :     uint16_t errors = getDeviceErrors();</a>
-<a name="224"><span class="lineNum">     224 </span>            :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;Calibration failed, device errors: 0x%X&quot;, errors);</a>
+<a name="222"><span class="lineNum">     222 </span><span class="lineNoCov">          0 :     standby();</span></a>
+<a name="223"><span class="lineNum">     223 </span><span class="lineNoCov">          0 :     uint16_t errors = getDeviceErrors();</span></a>
+<a name="224"><span class="lineNum">     224 </span><span class="lineNoCov">          0 :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;Calibration failed, device errors: 0x%X&quot;, errors);</span></a>
 <a name="225"><span class="lineNum">     225 </span>            :   }</a>
 <a name="226"><span class="lineNum">     226 </span>            :   #endif</a>
 <a name="227"><span class="lineNum">     227 </span><span class="lineNoCov">          0 :   return(state);</span></a>
 <a name="228"><span class="lineNum">     228 </span>            : }</a>
 <a name="229"><span class="lineNum">     229 </span>            : </a>
-<a name="230"><span class="lineNum">     230 </span><span class="lineCov">         60 : uint8_t SX126x::getPacketType() {</span></a>
-<a name="231"><span class="lineNum">     231 </span><span class="lineCov">         60 :   uint8_t data = 0xFF;</span></a>
-<a name="232"><span class="lineNum">     232 </span><span class="lineCov">         60 :   this-&gt;mod-&gt;SPIreadStream(RADIOLIB_SX126X_CMD_GET_PACKET_TYPE, &amp;data, 1);</span></a>
-<a name="233"><span class="lineNum">     233 </span><span class="lineCov">         60 :   return(data);</span></a>
+<a name="230"><span class="lineNum">     230 </span><span class="lineCov">         57 : uint8_t SX126x::getPacketType() {</span></a>
+<a name="231"><span class="lineNum">     231 </span><span class="lineCov">         57 :   uint8_t data = 0xFF;</span></a>
+<a name="232"><span class="lineNum">     232 </span><span class="lineCov">         57 :   this-&gt;mod-&gt;SPIreadStream(RADIOLIB_SX126X_CMD_GET_PACKET_TYPE, &amp;data, 1);</span></a>
+<a name="233"><span class="lineNum">     233 </span><span class="lineCov">         57 :   return(data);</span></a>
 <a name="234"><span class="lineNum">     234 </span>            : }</a>
 <a name="235"><span class="lineNum">     235 </span>            : </a>
 <a name="236"><span class="lineNum">     236 </span><span class="lineNoCov">          0 : int16_t SX126x::setTxParams(uint8_t pwr, uint8_t rampTime) {</span></a>

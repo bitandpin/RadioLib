@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">21</td>
-            <td class="headerCovTableEntry">94</td>
-            <td class="headerCovTableEntryLo">22.3 %</td>
+            <td class="headerCovTableEntry">96</td>
+            <td class="headerCovTableEntryLo">21.9 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-19 01:21:08</td>
+            <td class="headerValue">2026-11-30 14:29:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">5</td>
@@ -200,29 +200,32 @@
 <a name="138"><span class="lineNum">     138 </span><span class="lineCov">          1 :     RADIOLIB_CHECK_RANGE(dr.lora.spreadingFactor, 6, 9, RADIOLIB_ERR_INVALID_SPREADING_FACTOR);</span></a>
 <a name="139"><span class="lineNum">     139 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.bandwidth, 7800, RADIOLIB_UNIT_KILO(500), RADIOLIB_ERR_INVALID_BANDWIDTH);</span></a>
 <a name="140"><span class="lineNum">     140 </span><span class="lineNoCov">          0 :     RADIOLIB_CHECK_RANGE(dr.lora.codingRate, 4, 8, RADIOLIB_ERR_INVALID_CODING_RATE);</span></a>
-<a name="141"><span class="lineNum">     141 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_NONE);</span></a>
-<a name="142"><span class="lineNum">     142 </span>            :   </a>
-<a name="143"><span class="lineNum">     143 </span>            :   }</a>
-<a name="144"><span class="lineNum">     144 </span>            : </a>
-<a name="145"><span class="lineNum">     145 </span><span class="lineNoCov">          0 :   return(state);</span></a>
-<a name="146"><span class="lineNum">     146 </span>            : }</a>
+<a name="141"><span class="lineNum">     141 </span><span class="lineNoCov">          0 :     if(dr.lora.longInterleave) {</span></a>
+<a name="142"><span class="lineNum">     142 </span><span class="lineNoCov">          0 :       return(RADIOLIB_ERR_INVALID_CODING_RATE);</span></a>
+<a name="143"><span class="lineNum">     143 </span>            :     }</a>
+<a name="144"><span class="lineNum">     144 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_NONE);</span></a>
+<a name="145"><span class="lineNum">     145 </span>            :   </a>
+<a name="146"><span class="lineNum">     146 </span>            :   }</a>
 <a name="147"><span class="lineNum">     147 </span>            : </a>
-<a name="148"><span class="lineNum">     148 </span><span class="lineCov">          1 : int16_t SX1277::setModem(ModemType_t modem) {</span></a>
-<a name="149"><span class="lineNum">     149 </span><span class="lineCov">          1 :   switch(modem) {</span></a>
-<a name="150"><span class="lineNum">     150 </span><span class="lineNoCov">          0 :     case(ModemType_t::RADIOLIB_MODEM_LORA): {</span></a>
-<a name="151"><span class="lineNum">     151 </span><span class="lineNoCov">          0 :       ConfigLoRa_t cfg;</span></a>
-<a name="152"><span class="lineNum">     152 </span><span class="lineNoCov">          0 :       return(this-&gt;begin(cfg));</span></a>
-<a name="153"><span class="lineNum">     153 </span>            :     } break;</a>
-<a name="154"><span class="lineNum">     154 </span><span class="lineNoCov">          0 :     case(ModemType_t::RADIOLIB_MODEM_FSK): {</span></a>
-<a name="155"><span class="lineNum">     155 </span><span class="lineNoCov">          0 :       ConfigFSK_t cfg;</span></a>
-<a name="156"><span class="lineNum">     156 </span><span class="lineNoCov">          0 :       return(this-&gt;beginFSK(cfg));</span></a>
-<a name="157"><span class="lineNum">     157 </span>            :     } break;</a>
-<a name="158"><span class="lineNum">     158 </span><span class="lineCov">          1 :     default:</span></a>
-<a name="159"><span class="lineNum">     159 </span><span class="lineCov">          1 :       return(RADIOLIB_ERR_WRONG_MODEM);</span></a>
-<a name="160"><span class="lineNum">     160 </span>            :   }</a>
-<a name="161"><span class="lineNum">     161 </span>            : }</a>
-<a name="162"><span class="lineNum">     162 </span>            : </a>
-<a name="163"><span class="lineNum">     163 </span>            : #endif</a>
+<a name="148"><span class="lineNum">     148 </span><span class="lineNoCov">          0 :   return(state);</span></a>
+<a name="149"><span class="lineNum">     149 </span>            : }</a>
+<a name="150"><span class="lineNum">     150 </span>            : </a>
+<a name="151"><span class="lineNum">     151 </span><span class="lineCov">          1 : int16_t SX1277::setModem(ModemType_t modem) {</span></a>
+<a name="152"><span class="lineNum">     152 </span><span class="lineCov">          1 :   switch(modem) {</span></a>
+<a name="153"><span class="lineNum">     153 </span><span class="lineNoCov">          0 :     case(ModemType_t::RADIOLIB_MODEM_LORA): {</span></a>
+<a name="154"><span class="lineNum">     154 </span><span class="lineNoCov">          0 :       ConfigLoRa_t cfg;</span></a>
+<a name="155"><span class="lineNum">     155 </span><span class="lineNoCov">          0 :       return(this-&gt;begin(cfg));</span></a>
+<a name="156"><span class="lineNum">     156 </span>            :     } break;</a>
+<a name="157"><span class="lineNum">     157 </span><span class="lineNoCov">          0 :     case(ModemType_t::RADIOLIB_MODEM_FSK): {</span></a>
+<a name="158"><span class="lineNum">     158 </span><span class="lineNoCov">          0 :       ConfigFSK_t cfg;</span></a>
+<a name="159"><span class="lineNum">     159 </span><span class="lineNoCov">          0 :       return(this-&gt;beginFSK(cfg));</span></a>
+<a name="160"><span class="lineNum">     160 </span>            :     } break;</a>
+<a name="161"><span class="lineNum">     161 </span><span class="lineCov">          1 :     default:</span></a>
+<a name="162"><span class="lineNum">     162 </span><span class="lineCov">          1 :       return(RADIOLIB_ERR_WRONG_MODEM);</span></a>
+<a name="163"><span class="lineNum">     163 </span>            :   }</a>
+<a name="164"><span class="lineNum">     164 </span>            : }</a>
+<a name="165"><span class="lineNum">     165 </span>            : </a>
+<a name="166"><span class="lineNum">     166 </span>            : #endif</a>
 </pre>
       </td>
     </tr>

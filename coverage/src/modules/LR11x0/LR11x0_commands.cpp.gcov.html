@@ -32,12 +32,12 @@
             <td></td>
             <td class="headerItem">Lines:</td>
             <td class="headerCovTableEntry">35</td>
-            <td class="headerCovTableEntry">394</td>
+            <td class="headerCovTableEntry">395</td>
             <td class="headerCovTableEntryLo">8.9 %</td>
           </tr>
           <tr>
             <td class="headerItem">Date:</td>
-            <td class="headerValue">2026-11-19 01:21:08</td>
+            <td class="headerValue">2026-11-30 14:29:56</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntry">9</td>
@@ -390,7 +390,7 @@
 <a name="328"><span class="lineNum">     328 </span><span class="lineNoCov">          0 : int16_t LR11x0::driveDiosInSleepMode(bool en) {</span></a>
 <a name="329"><span class="lineNum">     329 </span><span class="lineNoCov">          0 :   if((this-&gt;versionDevice == RADIOLIB_LR11X0_DEVICE_LR1110) &amp;&amp; </span></a>
 <a name="330"><span class="lineNum">     330 </span><span class="lineNoCov">          0 :      (this-&gt;versionCombined &lt; 0x0306)) {</span></a>
-<a name="331"><span class="lineNum">     331 </span>            :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;driveDiosInSleepMode was not implemented in LR1110 &lt; 0306\n&quot;);</a>
+<a name="331"><span class="lineNum">     331 </span><span class="lineNoCov">          0 :     RADIOLIB_DEBUG_BASIC_PRINTLN(&quot;driveDiosInSleepMode was not implemented in LR1110 &lt; 0306\n&quot;);</span></a>
 <a name="332"><span class="lineNum">     332 </span><span class="lineNoCov">          0 :     return(RADIOLIB_ERR_UNSUPPORTED);</span></a>
 <a name="333"><span class="lineNum">     333 </span>            :   }</a>
 <a name="334"><span class="lineNum">     334 </span><span class="lineNoCov">          0 :   uint8_t buff[1] = { (uint8_t)en };</span></a>
@@ -414,14 +414,14 @@
 <a name="352"><span class="lineNum">     352 </span><span class="lineNoCov">          0 :   return(state);</span></a>
 <a name="353"><span class="lineNum">     353 </span>            : }</a>
 <a name="354"><span class="lineNum">     354 </span>            : </a>
-<a name="355"><span class="lineNum">     355 </span><span class="lineCov">         78 : int16_t LR11x0::getPacketType(uint8_t* type) {</span></a>
-<a name="356"><span class="lineNum">     356 </span><span class="lineCov">         78 :   uint8_t buff[1] = { 0 };</span></a>
-<a name="357"><span class="lineNum">     357 </span><span class="lineCov">         78 :   int16_t state = this-&gt;SPIcommand(RADIOLIB_LR11X0_CMD_GET_PACKET_TYPE, false, buff, sizeof(buff));</span></a>
+<a name="355"><span class="lineNum">     355 </span><span class="lineCov">         75 : int16_t LR11x0::getPacketType(uint8_t* type) {</span></a>
+<a name="356"><span class="lineNum">     356 </span><span class="lineCov">         75 :   uint8_t buff[1] = { 0 };</span></a>
+<a name="357"><span class="lineNum">     357 </span><span class="lineCov">         75 :   int16_t state = this-&gt;SPIcommand(RADIOLIB_LR11X0_CMD_GET_PACKET_TYPE, false, buff, sizeof(buff));</span></a>
 <a name="358"><span class="lineNum">     358 </span>            : </a>
 <a name="359"><span class="lineNum">     359 </span>            :   // pass the replies</a>
-<a name="360"><span class="lineNum">     360 </span><span class="lineCov">         78 :   if(type) { *type = buff[0]; }</span></a>
+<a name="360"><span class="lineNum">     360 </span><span class="lineCov">         75 :   if(type) { *type = buff[0]; }</span></a>
 <a name="361"><span class="lineNum">     361 </span>            : </a>
-<a name="362"><span class="lineNum">     362 </span><span class="lineCov">         78 :   return(state);</span></a>
+<a name="362"><span class="lineNum">     362 </span><span class="lineCov">         75 :   return(state);</span></a>
 <a name="363"><span class="lineNum">     363 </span>            : }</a>
 <a name="364"><span class="lineNum">     364 </span>            : </a>
 <a name="365"><span class="lineNum">     365 </span><span class="lineCov">          3 : int16_t LR11x0::getRxBufferStatus(uint8_t* len, uint8_t* startOffset) {</span></a>
